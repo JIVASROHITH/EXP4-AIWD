@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Event Registration Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<script>
+/* ===============================
+   onload Event
+================================ */
+function pageLoaded() {
+    document.querySelector("header p").innerHTML += " (Page Loaded)";
+}
+
+/* ===============================
+   getElementById + querySelector
+================================ */
+function titleClicked() {
+    document.getElementById("clickTitle").style.color = "purple";
+}
+
+/* ===============================
+   onkeyup Event
+================================ */
+function showName() {
+    let name = document.getElementById("fullName").value;
+    document.getElementById("nameOutput").innerHTML =
+        "Welcome, " + name;
+}
+
+/* ===============================
+   onchange Event
+================================ */
+function trackChanged() {
+    let track = document.getElementById("eventTrack").value;
+    document.getElementById("trackOutput").innerHTML =
+        "Selected Track: " + track;
+}
+
+/* ===============================
+   getElementsByClassName
+================================ */
+let introElements = document.getElementsByClassName("intro");
+for (let i = 0; i < introElements.length; i++) {
+    introElements[i].style.borderColor = "#7c3aed";
+}
+
+/* ===============================
+   getElementsByTagName
+================================ */
+let inputs = document.getElementsByTagName("input");
+
+/* ===============================
+   querySelectorAll
+================================ */
+let labels = document.querySelectorAll("label");
+
+/* ===============================
+   onsubmit + Calculation
+================================ */
+function handleSubmit(event) {
+    event.preventDefault(); // no page reload
+
+    let tickets = parseInt(document.getElementById("tickets").value);
+    let price = parseInt(document.getElementById("price").value);
+
+    let total = tickets * price;
+
+    document.getElementById("totalAmount").innerHTML =
+        "Total Amount: ₹" + total;
+}
+
+/* ===============================
+   document click event
+================================ */
+document.addEventListener("click", function () {
+    console.log("Document clicked");
+});
+</script>
+<body>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#">Tech Innovators 2025</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Register</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<header class="bg-primary text-white text-center py-5">
+    <div class="container">
+        <h1 class="fw-bold">Tech Innovators Conference 2025</h1>
+        <p class="lead">Register now to explore future technologies!</p>
+    </div>
+</header>
+
+<div class="container my-5">
+
+   
+    <div class="row g-4">
+
+     
+        <div class="col-lg-6 col-md-12">
+            <h3 class="mb-3">Event Banner</h3>
+            <img src="17962.jpg" class="img-fluid rounded shadow" alt="Event Banner">
+
+            <h3 class="mt-4">Promotional Video</h3>
+            <video class="w-100 rounded shadow" controls>
+                <source src="promo.mp4" type="video/mp4">
+            </video>
+
+            <h3 class="mt-4">Intro Audio</h3>
+            <audio class="w-100" controls>
+                <source src="intro.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+
+        <div class="col-lg-6 col-md-12">
+            <h3 class="mb-3">Event Registration Form</h3>
+
+            <form class="border p-4 rounded shadow-sm bg-light"> 
+
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="date" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Gender</label><br>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="gender">
+                        <label class="form-check-label">Male</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="gender">
+                        <label class="form-check-label">Female</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="gender">
+                        <label class="form-check-label">Other</label>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Event Track</label>
+                    <select class="form-select" required>
+                        <option selected disabled>-- Select Track --</option>
+                        <option>AI & Machine Learning</option>
+                        <option>Cyber Security</option>
+                        <option>Web Development</option>
+                        <option>Cloud Computing</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Why do you want to attend?</label>
+                    <textarea class="form-control" rows="3"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Upload ID Proof</label>
+                    <input type="file" class="form-control">
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Register</button> <!-- TC07 -->
+
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-dark text-white text-center py-3">
+    <p class="mb-0">&copy; 2025 Tech Innovators Conference</p>
+</footer>
+
+<!-- Bootstrap JS CDN (TC01) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
